@@ -10,6 +10,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const [open, setOpen] = useState(false);
 
   const links = [
+    { href: "#story", label: dict.nav.story },
     { href: "#experiences", label: dict.nav.experiences },
     { href: "#journeys", label: dict.nav.journeys },
     { href: "#why", label: dict.nav.why },
@@ -44,7 +45,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           className="font-display text-xl tracking-wide text-bone sm:text-2xl"
           onClick={() => setOpen(false)}
         >
-          WestGate
+          {dict.brand.name}
         </a>
 
         <nav className="hidden items-center gap-7 lg:flex">

@@ -44,10 +44,10 @@ export function Contact({ dict }: { dict: Dictionary }) {
             {dict.contact.whatsapp}
           </a>
           <a
-            href="mailto:hello@westgate.travel"
+            href={`mailto:${dict.contact.email}`}
             className="inline-flex items-center justify-center border border-bone/35 px-8 py-4 text-sm font-medium tracking-wide text-bone transition-colors hover:border-bone hover:bg-bone/10"
           >
-            hello@westgate.travel
+            {dict.contact.email}
           </a>
         </Reveal>
       </div>

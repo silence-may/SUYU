@@ -1,4 +1,9 @@
 export type Dictionary = {
+  brand: {
+    name: string;
+    slogan: string;
+    location: string;
+  };
   meta: {
     title: string;
     description: string;
@@ -6,6 +11,7 @@ export type Dictionary = {
     ogDescription: string;
   };
   nav: {
+    story: string;
     experiences: string;
     journeys: string;
     why: string;
@@ -20,6 +26,15 @@ export type Dictionary = {
     ctaPrimary: string;
     ctaSecondary: string;
     imageAlt: string;
+  };
+  story: {
+    title: string;
+    lead: string;
+    xu: { label: string; copy: string };
+    you: { label: string; copy: string };
+    belief: string;
+    promise: string;
+    closing: string;
   };
   experiences: {
     title: string;
@@ -57,10 +72,13 @@ export type Dictionary = {
     subtitle: string;
     whatsapp: string;
     whatsappMessage: string;
+    email: string;
     imageAlt: string;
   };
   footer: {
     tagline: string;
+    locations: string;
+    copyright: string;
   };
   language: {
     label: string;
@@ -68,15 +86,21 @@ export type Dictionary = {
 };
 
 const id: Dictionary = {
+  brand: {
+    name: "SUYU",
+    slogan: "More Than a Journey.",
+    location: "Chengdu · China",
+  },
   meta: {
-    title: "WestGate | Perjalanan Masuk Premium ke Chengdu",
+    title: "SUYU | Pengalaman Destinasi Premium di Tiongkok",
     description:
-      "WestGate merancang perjalanan masuk premium ke Chengdu untuk wisatawan Indonesia — panda, kuliner Sichuan, dan pengalaman pribadi yang tenang.",
-    ogTitle: "WestGate | Chengdu untuk Anda",
+      "SUYU adalah merek destinasi dan concierge premium Tiongkok yang menciptakan pengalaman luar biasa bagi wisatawan global.",
+    ogTitle: "SUYU | More Than a Journey.",
     ogDescription:
-      "Perjalanan masuk premium ke hati Sichuan, dirancang untuk wisatawan Indonesia.",
+      "Dari Chengdu menuju Tiongkok — pengalaman destinasi dan layanan concierge yang luar biasa.",
   },
   nav: {
+    story: "Cerita",
     experiences: "Pengalaman",
     journeys: "Perjalanan",
     why: "Mengapa Kami",
@@ -86,17 +110,34 @@ const id: Dictionary = {
     closeMenu: "Tutup menu",
   },
   hero: {
-    headline: "Chengdu, dirancang dengan tenang untuk Anda.",
+    headline: "More Than a Journey.",
     subtitle:
-      "Perjalanan masuk premium ke Sichuan — pribadi, halus, dan siap menyambut wisatawan Indonesia.",
+      "SUYU adalah merek destinasi dan concierge premium Tiongkok yang menciptakan pengalaman luar biasa bagi wisatawan global.",
     ctaPrimary: "Rancang Perjalanan",
     ctaSecondary: "Lihat Pengalaman",
     imageAlt: "Suasana Chengdu di bawah cahaya senja",
   },
+  story: {
+    title: "Cerita di balik SUYU.",
+    lead: "Setiap perjalanan yang bermakna dimulai dengan sebuah prolog.",
+    xu: {
+      label: "Xu · 序",
+      copy: "“Xu” adalah awal sebuah cerita — prolog dari sebuah pengalaman hidup.",
+    },
+    you: {
+      label: "You · 游",
+      copy: "“You” bukan sekadar perjalanan — melainkan eksplorasi, pertemuan, dan penemuan.",
+    },
+    belief:
+      "SUYU percaya bahwa perjalanan sejati bukan soal menandai destinasi, melainkan membuka sebuah cerita baru.",
+    promise:
+      "Kami ingin menjadi gerbang pertama bagi wisatawan global untuk menjelajahi Tiongkok — menciptakan pengalaman indah yang unik bagi setiap tamu.",
+    closing: "Mulai dari Chengdu, masuklah ke Tiongkok, dan buka prolog milik Anda.",
+  },
   experiences: {
     title: "Tiga pengalaman yang kami jaga.",
     subtitle:
-      "Bukan daftar wisata biasa — melainkan momen yang membentuk cara Anda merasakan Chengdu.",
+      "Bukan daftar wisata biasa — melainkan momen yang membentuk cara Anda merasakan Tiongkok.",
     items: [
       {
         title: "Bertemu panda di habitat tenang",
@@ -150,13 +191,13 @@ const id: Dictionary = {
     ],
   },
   why: {
-    title: "Mengapa WestGate.",
+    title: "Mengapa SUYU.",
     subtitle:
-      "Kami bukan agensi massal. WestGate mengkhususkan perjalanan masuk premium ke Chengdu untuk tamu dari Indonesia.",
+      "Kami bukan agensi massal. SUYU berfokus pada pengalaman destinasi premium dan layanan concierge di Tiongkok untuk wisatawan global.",
     items: [
       {
-        title: "Bahasa Indonesia yang nyaman",
-        copy: "Konsultan dan pemandu yang memahami cara Anda bertanya — tanpa kehilangan nuansa lokal Chengdu.",
+        title: "Concierge yang memahami Anda",
+        copy: "Dari preferensi hingga ritme harian — setiap detail disusun agar perjalanan terasa pribadi dan tenang.",
       },
       {
         title: "Akses yang jarang dipublikasikan",
@@ -171,14 +212,17 @@ const id: Dictionary = {
   contact: {
     title: "Ceritakan tanggal dan preferensi Anda.",
     subtitle:
-      "Konsultan WestGate akan membalas dalam satu hari kerja dengan kerangka perjalanan awal — tanpa komitmen.",
+      "Konsultan SUYU akan membalas dalam satu hari kerja dengan kerangka perjalanan awal — tanpa komitmen.",
     whatsapp: "Chat via WhatsApp",
     whatsappMessage:
-      "Halo WestGate, saya ingin merancang perjalanan ke Chengdu.",
+      "Halo SUYU, saya ingin merancang perjalanan ke Tiongkok.",
+    email: "hello@suyu.travel",
     imageAlt: "Lampu jalan tradisional di kawasan bersejarah Chengdu",
   },
   footer: {
-    tagline: "Perjalanan masuk premium Chengdu untuk wisatawan Indonesia.",
+    tagline: "More Than a Journey.",
+    locations: "Chengdu · China",
+    copyright: "SUYU",
   },
   language: {
     label: "Bahasa",
@@ -186,15 +230,21 @@ const id: Dictionary = {
 };
 
 const en: Dictionary = {
+  brand: {
+    name: "SUYU",
+    slogan: "More Than a Journey.",
+    location: "Chengdu · China",
+  },
   meta: {
-    title: "WestGate | Premium Inbound Journeys to Chengdu",
+    title: "SUYU | Premium China Destinations & Concierge",
     description:
-      "WestGate designs premium inbound journeys to Chengdu for Indonesian travelers — pandas, Sichuan cuisine, and quietly personal experiences.",
-    ogTitle: "WestGate | Chengdu, Made for You",
+      "SUYU is a premium China destination and concierge brand, creating extraordinary experiences for global travelers.",
+    ogTitle: "SUYU | More Than a Journey.",
     ogDescription:
-      "Premium inbound travel into the heart of Sichuan, crafted for Indonesian guests.",
+      "From Chengdu into China — premium destination experiences and concierge care for global travelers.",
   },
   nav: {
+    story: "Story",
     experiences: "Experiences",
     journeys: "Journeys",
     why: "Why Us",
@@ -204,17 +254,34 @@ const en: Dictionary = {
     closeMenu: "Close menu",
   },
   hero: {
-    headline: "Chengdu, composed quietly for you.",
+    headline: "More Than a Journey.",
     subtitle:
-      "A premium inbound journey into Sichuan — personal, refined, and ready for Indonesian travelers.",
+      "SUYU is a premium China destination and concierge brand, creating extraordinary experiences for global travelers.",
     ctaPrimary: "Design Your Journey",
     ctaSecondary: "View Experiences",
     imageAlt: "Chengdu bathed in evening light",
   },
+  story: {
+    title: "The story of SUYU.",
+    lead: "Every meaningful journey begins with a prologue.",
+    xu: {
+      label: "Xu · 序",
+      copy: "“Xu” is the beginning of a story — the prologue to a chapter of life.",
+    },
+    you: {
+      label: "You · 游",
+      copy: "“You” means more than travel — it means exploration, encounter, and discovery.",
+    },
+    belief:
+      "SUYU believes that true travel is never about checking off sights, but about opening an entirely new story.",
+    promise:
+      "We aspire to be the first gateway for global travelers exploring China — creating one-of-a-kind experiences for every guest who arrives.",
+    closing: "Begin in Chengdu. Step into China. Open the prologue that is yours.",
+  },
   experiences: {
     title: "Three experiences we protect.",
     subtitle:
-      "Not a checklist of sights — but the moments that shape how you feel Chengdu.",
+      "Not a checklist of sights — but the moments that shape how you feel China.",
     items: [
       {
         title: "Meet pandas in a calm habitat",
@@ -268,13 +335,13 @@ const en: Dictionary = {
     ],
   },
   why: {
-    title: "Why WestGate.",
+    title: "Why SUYU.",
     subtitle:
-      "We are not a mass-market agency. WestGate specializes in premium inbound journeys to Chengdu for guests from Indonesia.",
+      "We are not a mass-market agency. SUYU focuses on premium China destination experiences and concierge care for global travelers.",
     items: [
       {
-        title: "Comfortable Indonesian language support",
-        copy: "Consultants and guides who understand how you ask — without losing Chengdu’s local nuance.",
+        title: "Concierge that knows you",
+        copy: "From preferences to daily rhythm — every detail is composed so your journey feels personal and unhurried.",
       },
       {
         title: "Access rarely published",
@@ -289,14 +356,17 @@ const en: Dictionary = {
   contact: {
     title: "Tell us your dates and preferences.",
     subtitle:
-      "A WestGate consultant will reply within one business day with an initial itinerary outline — no commitment required.",
+      "A SUYU consultant will reply within one business day with an initial itinerary outline — no commitment required.",
     whatsapp: "Chat on WhatsApp",
     whatsappMessage:
-      "Hello WestGate, I would like to plan a journey to Chengdu.",
+      "Hello SUYU, I would like to plan a journey in China.",
+    email: "hello@suyu.travel",
     imageAlt: "Traditional lanterns in a historic Chengdu street",
   },
   footer: {
-    tagline: "Premium Chengdu inbound journeys for Indonesian travelers.",
+    tagline: "More Than a Journey.",
+    locations: "Chengdu · China",
+    copyright: "SUYU",
   },
   language: {
     label: "Language",
@@ -304,14 +374,20 @@ const en: Dictionary = {
 };
 
 const zh: Dictionary = {
+  brand: {
+    name: "SUYU",
+    slogan: "More Than a Journey.",
+    location: "成都 · 中国",
+  },
   meta: {
-    title: "WestGate | 成都高端入境游",
+    title: "序游 SUYU | 中国高端目的地体验与礼宾",
     description:
-      "WestGate 为印尼旅客定制成都高端入境旅程——大熊猫、川味美食与从容私密的体验。",
-    ogTitle: "WestGate | 为您定制的成都",
-    ogDescription: "深入四川之心的高端入境旅程，专为印尼旅客而设。",
+      "序游是一个专注于中国高端目的地体验与礼宾服务的国际品牌。我们相信，旅行不仅是抵达一个地方，更是一段全新人生体验的开始。",
+    ogTitle: "序游 SUYU | More Than a Journey.",
+    ogDescription: "从成都开始，走进中国，开启属于你的序章。",
   },
   nav: {
+    story: "品牌故事",
     experiences: "体验",
     journeys: "行程",
     why: "为何选择我们",
@@ -321,15 +397,33 @@ const zh: Dictionary = {
     closeMenu: "关闭菜单",
   },
   hero: {
-    headline: "成都，为您从容呈现。",
-    subtitle: "四川高端入境旅程——私密、细致，专为印尼旅客准备。",
+    headline: "More Than a Journey.",
+    subtitle:
+      "序游，是一个专注于中国高端目的地体验与礼宾服务的国际品牌。我们相信，旅行不仅是抵达一个地方，更是一段全新人生体验的开始。",
     ctaPrimary: "定制行程",
     ctaSecondary: "查看体验",
     imageAlt: "暮色中的成都景色",
   },
+  story: {
+    title: "序游的故事。",
+    lead: "真正的旅行，从来不是抵达，而是开始。",
+    xu: {
+      label: "序",
+      copy: "“序”，是故事的开始，是一段人生体验的序章。",
+    },
+    you: {
+      label: "游",
+      copy: "“游”，不仅意味着旅行，更意味着探索、相遇与发现。",
+    },
+    belief:
+      "SUYU 相信，真正的旅行从来不是打卡景点，而是开启一段全新的故事。",
+    promise:
+      "我们希望成为全球旅客探索中国的第一站，为每一位来到中国的客人，创造独一无二的美好体验。",
+    closing: "从成都开始，走进中国，开启属于你的序章。",
+  },
   experiences: {
     title: "我们精心守护的三重体验。",
-    subtitle: "不是打卡清单，而是真正塑造您对成都感受的时刻。",
+    subtitle: "不是打卡清单，而是真正塑造您对中国感受的时刻。",
     items: [
       {
         title: "在静谧栖息地遇见大熊猫",
@@ -380,13 +474,13 @@ const zh: Dictionary = {
     ],
   },
   why: {
-    title: "为何选择 WestGate。",
+    title: "为何选择序游。",
     subtitle:
-      "我们不是大众旅行社。WestGate 专注为印尼客人提供成都高端入境旅程。",
+      "我们不是大众旅行社。序游专注于中国高端目的地体验与礼宾服务，为全球旅客创造非凡旅程。",
     items: [
       {
-        title: "安心的印尼语沟通",
-        copy: "顾问与导游理解您的表达方式——同时保留成都本地的细腻气息。",
+        title: "懂你的礼宾服务",
+        copy: "从偏好到每日节奏——每一个细节都经过编排，让旅程私密而从容。",
       },
       {
         title: "鲜少公开的本地资源",
@@ -400,13 +494,16 @@ const zh: Dictionary = {
   },
   contact: {
     title: "告诉我们您的日期与偏好。",
-    subtitle: "WestGate 顾问将在一个工作日内回复初步行程框架——无需承诺。",
+    subtitle: "序游顾问将在一个工作日内回复初步行程框架——无需承诺。",
     whatsapp: "通过 WhatsApp 咨询",
-    whatsappMessage: "您好 WestGate，我想规划一趟成都之旅。",
+    whatsappMessage: "您好序游，我想规划一趟中国之旅。",
+    email: "hello@suyu.travel",
     imageAlt: "成都历史街区的传统灯笼",
   },
   footer: {
-    tagline: "面向印尼旅客的成都高端入境旅程。",
+    tagline: "More Than a Journey.",
+    locations: "成都 · 中国",
+    copyright: "SUYU",
   },
   language: {
     label: "语言",

@@ -25,7 +25,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
           className="animate-fade-up font-display text-5xl leading-none tracking-tight text-bone sm:text-7xl md:text-8xl lg:text-9xl"
           style={{ animationDelay: "0.05s" }}
         >
-          WestGate
+          {dict.brand.name}
         </p>
 
         <h1
@@ -36,7 +36,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
         </h1>
 
         <p
-          className="animate-fade-up mt-5 max-w-md text-base leading-relaxed text-mist sm:mt-6 sm:text-lg"
+          className="animate-fade-up mt-5 max-w-xl text-base leading-relaxed text-mist sm:mt-6 sm:text-lg"
           style={{ animationDelay: "0.38s" }}
         >
           {dict.hero.subtitle}
@@ -66,7 +66,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
         aria-hidden
       >
         <span className="animate-soft-pulse h-px w-8 bg-bone/50" />
-        Chengdu · Sichuan
+        {dict.brand.location}
       </div>
     </section>
   );
