@@ -1,521 +1,344 @@
-export type Dictionary = {
-  brand: {
-    name: string;
-    slogan: string;
-    location: string;
-  };
-  meta: {
-    title: string;
-    description: string;
-    ogTitle: string;
-    ogDescription: string;
-  };
-  nav: {
-    story: string;
-    experiences: string;
-    journeys: string;
-    why: string;
-    contact: string;
-    cta: string;
-    openMenu: string;
-    closeMenu: string;
-  };
-  hero: {
-    headline: string;
-    subtitle: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
-    imageAlt: string;
-  };
-  story: {
-    title: string;
-    lead: string;
-    xu: { label: string; copy: string };
-    you: { label: string; copy: string };
-    belief: string;
-    promise: string;
-    closing: string;
-  };
-  experiences: {
-    title: string;
-    subtitle: string;
-    items: Array<{
-      title: string;
-      copy: string;
-      alt: string;
-    }>;
-  };
-  journeys: {
-    title: string;
-    subtitle: string;
-    tablistLabel: string;
-    summary: string;
-    discuss: string;
-    items: Array<{
-      id: string;
-      name: string;
-      days: string;
-      focus: string;
-      detail: string;
-    }>;
-  };
-  why: {
-    title: string;
-    subtitle: string;
-    items: Array<{
-      title: string;
-      copy: string;
-    }>;
-  };
-  contact: {
-    title: string;
-    subtitle: string;
-    whatsapp: string;
-    whatsappMessage: string;
-    email: string;
-    imageAlt: string;
-  };
-  footer: {
-    tagline: string;
-    locations: string;
-    copyright: string;
-  };
-  language: {
-    label: string;
-  };
+type JourneyStep = { label: string; title: string; copy: string };
+
+export type Experience = {
+  slug: string;
+  title: string;
+  subtitle: string;
+  duration: string;
+  category: string;
+  route: string;
+  summary: string;
+  alt: string;
+  intro: string;
+  whyThisJourney: string;
+  highlights: string[];
+  perfectFor: string[];
+  journey: JourneyStep[];
+  note?: string;
 };
 
-const id: Dictionary = {
-  brand: {
-    name: "SUYU",
-    slogan: "More Than a Journey.",
-    location: "Chengdu · China",
-  },
-  meta: {
-    title: "SUYU | Pengalaman Destinasi Premium di Tiongkok",
-    description:
-      "SUYU adalah merek destinasi dan concierge premium Tiongkok yang menciptakan pengalaman luar biasa bagi wisatawan global.",
-    ogTitle: "SUYU | More Than a Journey.",
-    ogDescription:
-      "Dari Chengdu menuju Tiongkok — pengalaman destinasi dan layanan concierge yang luar biasa.",
-  },
-  nav: {
-    story: "Cerita",
-    experiences: "Pengalaman",
-    journeys: "Perjalanan",
-    why: "Mengapa Kami",
-    contact: "Konsultasi",
-    cta: "Mulai Rencana",
-    openMenu: "Buka menu",
-    closeMenu: "Tutup menu",
-  },
-  hero: {
-    headline: "More Than a Journey.",
-    subtitle:
-      "SUYU adalah merek destinasi dan concierge premium Tiongkok yang menciptakan pengalaman luar biasa bagi wisatawan global.",
-    ctaPrimary: "Rancang Perjalanan",
-    ctaSecondary: "Lihat Pengalaman",
-    imageAlt: "Suasana Chengdu di bawah cahaya senja",
-  },
-  story: {
-    title: "Cerita di balik SUYU.",
-    lead: "Setiap perjalanan yang bermakna dimulai dengan sebuah prolog.",
-    xu: {
-      label: "Xu · 序",
-      copy: "“Xu” adalah awal sebuah cerita — prolog dari sebuah pengalaman hidup.",
-    },
-    you: {
-      label: "You · 游",
-      copy: "“You” bukan sekadar perjalanan — melainkan eksplorasi, pertemuan, dan penemuan.",
-    },
-    belief:
-      "SUYU percaya bahwa perjalanan sejati bukan soal menandai destinasi, melainkan membuka sebuah cerita baru.",
-    promise:
-      "Kami ingin menjadi gerbang pertama bagi wisatawan global untuk menjelajahi Tiongkok — menciptakan pengalaman indah yang unik bagi setiap tamu.",
-    closing: "Mulai dari Chengdu, masuklah ke Tiongkok, dan buka prolog milik Anda.",
-  },
-  experiences: {
-    title: "Tiga pengalaman yang kami jaga.",
-    subtitle:
-      "Bukan daftar wisata biasa — melainkan momen yang membentuk cara Anda merasakan Tiongkok.",
-    items: [
-      {
-        title: "Bertemu panda di habitat tenang",
-        copy: "Kunjungan pagi yang tenang ke kawasan konservasi, dengan pemandu bilingual dan ritme yang tidak terburu-buru.",
-        alt: "Panda raksasa di habitat alami",
-      },
-      {
-        title: "Meja privat untuk rasa Sichuan",
-        copy: "Dari hotpot lembut hingga hidangan chef — disusun sesuai selera Anda, termasuk opsi non-pedas yang tetap autentik.",
-        alt: "Hidangan Sichuan di meja makan",
-      },
-      {
-        title: "Teh, kabut, dan langit gunung",
-        copy: "Sore di rumah teh tradisional atau perjalanan singkat ke Qingcheng — suasana mistis yang selalu diingat.",
-        alt: "Pemandangan pegunungan berkabut di Tiongkok",
-      },
-    ],
-  },
-  journeys: {
-    title: "Pilih ritme perjalanan Anda.",
-    subtitle:
-      "Setiap rangkaian dapat disesuaikan — jumlah hari, tingkat aktivitas, dan selera makan. Ini hanya titik awal.",
-    tablistLabel: "Pilihan perjalanan",
-    summary: "Ringkasan",
-    discuss: "Diskusikan rangkaian ini",
-    items: [
-      {
-        id: "essensi",
-        name: "Essensi Chengdu",
-        days: "4 hari",
-        focus: "Kota, kuliner, dan panda",
-        detail:
-          "Ringkas namun dalam: pagi bersama panda, jalanan bersejarah Kuan Zhai, serta makan malam privat dengan rasa Sichuan yang disesuaikan.",
-      },
-      {
-        id: "pelan",
-        name: "Pelan & Berarti",
-        days: "6 hari",
-        focus: "Teh, seni, dan desa sekitar",
-        detail:
-          "Lebih banyak ruang untuk diam — rumah teh, lokakarya singkat, dan jalan-jalan lembut di pinggiran kota.",
-      },
-      {
-        id: "gunung",
-        name: "Kabut Gunung",
-        days: "7 hari",
-        focus: "Qingcheng & Dujiangyan",
-        detail:
-          "Perpaduan kota dan pegunungan: warisan UNESCO, udara pegunungan, serta penginapan pilihan dengan pemandangan yang tenang.",
-      },
-    ],
-  },
-  why: {
-    title: "Mengapa SUYU.",
-    subtitle:
-      "Kami bukan agensi massal. SUYU berfokus pada pengalaman destinasi premium dan layanan concierge di Tiongkok untuk wisatawan global.",
-    items: [
-      {
-        title: "Concierge yang memahami Anda",
-        copy: "Dari preferensi hingga ritme harian — setiap detail disusun agar perjalanan terasa pribadi dan tenang.",
-      },
-      {
-        title: "Akses yang jarang dipublikasikan",
-        copy: "Meja makan, slot kunjungan, dan akomodasi pilihan yang kami jaga melalui jaringan setempat bertahun-tahun.",
-      },
-      {
-        title: "Satu titik kontak dari bandara sampai pulang",
-        copy: "Transfer, ritme harian, cadangan cuaca, dan selera makan — semuanya diurus sebelum Anda tiba.",
-      },
-    ],
-  },
-  contact: {
-    title: "Ceritakan tanggal dan preferensi Anda.",
-    subtitle:
-      "Konsultan SUYU akan membalas dalam satu hari kerja dengan kerangka perjalanan awal — tanpa komitmen.",
-    whatsapp: "Chat via WhatsApp",
-    whatsappMessage:
-      "Halo SUYU, saya ingin merancang perjalanan ke Tiongkok.",
-    email: "hello@suyu.travel",
-    imageAlt: "Lampu jalan tradisional di kawasan bersejarah Chengdu",
-  },
-  footer: {
-    tagline: "More Than a Journey.",
-    locations: "Chengdu · China",
-    copyright: "SUYU",
-  },
-  language: {
-    label: "Bahasa",
-  },
+type ValueItem = { title: string; copy: string };
+type ServiceItem = { title: string; copy: string };
+
+export type Dictionary = {
+  brand: { name: string; slogan: string; location: string };
+  meta: { title: string; description: string; ogTitle: string; ogDescription: string };
+  nav: { experiences: string; partners: string; about: string; contact: string; cta: string; openMenu: string; closeMenu: string };
+  language: { label: string };
+  common: { learnMore: string; viewAll: string; backToExperiences: string; enquire: string; highlights: string; perfectFor: string; whyThisJourney: string; journeyAtGlance: string };
+  hero: { eyebrow: string; headline: string; subtitle: string; ctaPrimary: string; ctaSecondary: string; imageAlt: string };
+  whySuyu: { eyebrow: string; title: string; subtitle: string; items: ValueItem[] };
+  experiences: { eyebrow: string; title: string; subtitle: string; items: Experience[] };
+  partnerHome: { eyebrow: string; title: string; copy: string; offerTitle: string; offers: string[]; cta: string };
+  chengdu: { eyebrow: string; title: string; subtitle: string; items: ValueItem[] };
+  aboutHome: { eyebrow: string; title: string; paragraphs: string[]; cta: string };
+  agencies: { eyebrow: string; title: string; items: ValueItem[] };
+  contactHome: { eyebrow: string; title: string; subtitle: string; website: string; general: string; partnerships: string; location: string; whatsapp: string; whatsappMessage: string; cta: string; imageAlt: string };
+  footer: { tagline: string; explore: string; connect: string; copyright: string };
+  experiencesPage: { metaTitle: string; metaDescription: string; eyebrow: string; title: string; subtitle: string; noteTitle: string; noteCopy: string; noteCta: string };
+  experienceDetail: { eyebrow: string; overview: string; route: string; journeyIntro: string; tailoredTitle: string; tailoredCopy: string };
+  partnersPage: { metaTitle: string; metaDescription: string; eyebrow: string; title: string; subtitle: string; cta: string; introTitle: string; introCopy: string; servicesEyebrow: string; servicesTitle: string; services: ServiceItem[]; collaborationEyebrow: string; collaborationTitle: string; collaboration: ValueItem[]; closingTitle: string; closingCopy: string };
+  aboutPage: { metaTitle: string; metaDescription: string; eyebrow: string; title: string; subtitle: string; storyEyebrow: string; storyTitle: string; storyParagraphs: string[]; meaningTitle: string; meaningItems: ValueItem[]; approachEyebrow: string; approachTitle: string; approachItems: ValueItem[]; closing: string };
+  contactPage: { metaTitle: string; metaDescription: string; eyebrow: string; title: string; subtitle: string; travelerTitle: string; travelerCopy: string; partnerTitle: string; partnerCopy: string; locationTitle: string; responseNote: string };
 };
 
 const en: Dictionary = {
-  brand: {
-    name: "SUYU",
-    slogan: "More Than a Journey.",
-    location: "Chengdu · China",
-  },
+  brand: { name: "SUYU", slogan: "More Than a Journey.", location: "Chengdu · China" },
   meta: {
-    title: "SUYU | Premium China Destinations & Concierge",
-    description:
-      "SUYU is a premium China destination and concierge brand, creating extraordinary experiences for global travelers.",
-    ogTitle: "SUYU | More Than a Journey.",
-    ogDescription:
-      "From Chengdu into China — premium destination experiences and concierge care for global travelers.",
+    title: "SUYU | Premium China Experiences & Concierge",
+    description: "Based in Chengdu, SUYU creates authentic and personalized journeys across China for global travelers and travel partners.",
+    ogTitle: "SUYU | Discover China Beyond Travel",
+    ogDescription: "Authentic China experiences and trusted local concierge services, designed in Chengdu.",
   },
-  nav: {
-    story: "Story",
-    experiences: "Experiences",
-    journeys: "Journeys",
-    why: "Why Us",
-    contact: "Consult",
-    cta: "Start Planning",
-    openMenu: "Open menu",
-    closeMenu: "Close menu",
-  },
+  nav: { experiences: "Experiences", partners: "For Partners", about: "About", contact: "Contact", cta: "Start Planning", openMenu: "Open menu", closeMenu: "Close menu" },
+  language: { label: "Language" },
+  common: { learnMore: "View experience", viewAll: "Explore all experiences", backToExperiences: "Back to experiences", enquire: "Enquire about this journey", highlights: "Experience highlights", perfectFor: "Perfect For", whyThisJourney: "Why This Journey?", journeyAtGlance: "Journey at a Glance" },
   hero: {
-    headline: "More Than a Journey.",
-    subtitle:
-      "SUYU is a premium China destination and concierge brand, creating extraordinary experiences for global travelers.",
-    ctaPrimary: "Design Your Journey",
-    ctaSecondary: "View Experiences",
-    imageAlt: "Chengdu bathed in evening light",
+    eyebrow: "Premium China Experiences · Chengdu",
+    headline: "Discover China Beyond Travel",
+    subtitle: "Based in Chengdu, SUYU creates authentic and personalized journeys across China for global travelers and travel partners.",
+    ctaPrimary: "Explore Experiences", ctaSecondary: "Partner With Us", imageAlt: "Chengdu skyline and landscape in warm evening light",
   },
-  story: {
-    title: "The story of SUYU.",
-    lead: "Every meaningful journey begins with a prologue.",
-    xu: {
-      label: "Xu · 序",
-      copy: "“Xu” is the beginning of a story — the prologue to a chapter of life.",
-    },
-    you: {
-      label: "You · 游",
-      copy: "“You” means more than travel — it means exploration, encounter, and discovery.",
-    },
-    belief:
-      "SUYU believes that true travel is never about checking off sights, but about opening an entirely new story.",
-    promise:
-      "We aspire to be the first gateway for global travelers exploring China — creating one-of-a-kind experiences for every guest who arrives.",
-    closing: "Begin in Chengdu. Step into China. Open the prologue that is yours.",
+  whySuyu: {
+    eyebrow: "Why SUYU", title: "Local insight. Thoughtful journeys.",
+    subtitle: "We combine on-the-ground knowledge with personal service to make China feel more accessible, meaningful and memorable.",
+    items: [
+      { title: "Local Expertise", copy: "Based in Chengdu with deep local knowledge and trusted connections." },
+      { title: "Personalized Experiences", copy: "Every journey is shaped around individual interests, pace and purpose." },
+      { title: "Trusted Partner", copy: "Reliable support for independent travelers and overseas travel agencies." },
+      { title: "Wellness & Culture", copy: "Connecting modern China with authentic cultural and wellbeing experiences." },
+    ],
   },
   experiences: {
-    title: "Three experiences we protect.",
-    subtitle:
-      "Not a checklist of sights — but the moments that shape how you feel China.",
+    eyebrow: "Our Experiences", title: "Four ways to experience China more deeply.",
+    subtitle: "Start with one of our signature journeys. Every route can be adapted for private travelers, families or partner groups.",
     items: [
       {
-        title: "Meet pandas in a calm habitat",
-        copy: "A quiet morning visit to the conservation park, with bilingual guides and an unhurried pace.",
-        alt: "Giant panda in a natural habitat",
+        slug: "chengdu-essence", title: "Chengdu Essence", subtitle: "The city that knows how to live.", duration: "6 Days", category: "Culture · Lifestyle", route: "Chengdu · Dujiangyan · Qingcheng Mountain",
+        summary: "A first encounter with Chengdu through pandas, Sichuan flavors, ancient ingenuity and the art of slow living.", alt: "Traditional Chengdu teahouse atmosphere",
+        intro: "Created for first-time visitors to Chengdu, this journey balances the city's essential sights with the unhurried rituals that define local life - tea, food, conversation and time to simply observe.",
+        whyThisJourney: "Because Chengdu is more than a stop on a China itinerary. It is tea shared in a quiet courtyard, the first sight of a giant panda, mountain air at Qingcheng and a city that invites you to slow down.",
+        highlights: ["Giant pandas in their Chengdu home", "Sichuan cuisine and a hands-on cooking experience", "Dujiangyan's ancient water wisdom", "Qingcheng Mountain and Chengdu's slow-living rhythm"],
+        perfectFor: ["First-time visitors to Chengdu", "Food and culture lovers", "Couples and friends", "Travelers who prefer an unhurried pace"],
+        journey: [
+          { label: "Day 1", title: "Arrive in Chengdu", copy: "A smooth arrival, time to settle in and a welcoming introduction to Sichuan flavors." },
+          { label: "Day 2", title: "Pandas & Local Chengdu", copy: "Meet Chengdu's most famous residents, then move into teahouses, historic lanes and everyday city life." },
+          { label: "Day 3", title: "The Taste of Sichuan", copy: "Explore the city's food culture through local discovery and a hands-on cooking experience." },
+          { label: "Day 4", title: "Dujiangyan & Qingcheng", copy: "Discover ancient engineering, Taoist landscapes and the calm of the mountains." },
+          { label: "Day 5", title: "The Art of Slow Living", copy: "A softer day shaped around neighborhoods, tea, independent makers and personal interests." },
+          { label: "Day 6", title: "Departure", copy: "A relaxed final morning and supported onward transfer." },
+        ],
       },
       {
-        title: "A private table for Sichuan flavors",
-        copy: "From gentle hotpot to chef menus — arranged to your taste, including authentic non-spicy options.",
-        alt: "Sichuan dishes on a dining table",
+        slug: "panda-nature-retreat", title: "Panda Retreat", subtitle: "Where pandas meet the mountains.", duration: "7 Days", category: "Nature · Family · Wellness", route: "Chengdu · Qingcheng Mountain · Tea Country",
+        summary: "A restorative Western China escape combining giant pandas, mountain air, tea traditions and a gentler rhythm of travel.", alt: "Giant panda resting in Chengdu",
+        intro: "Slow down in Western China, where giant pandas, mountain air and tea traditions create a different rhythm of travel. Designed with families, couples and wellness-minded travelers in mind, every day leaves room to breathe.",
+        whyThisJourney: "Because the most memorable family journeys are not rushed. This retreat brings together Chengdu's pandas, Qingcheng's mountain calm, tea-country traditions and restorative time that feels meaningful for every generation.",
+        highlights: ["A thoughtful giant panda experience", "Qingcheng Mountain and Taoist calm", "Tea fields, tasting and countryside traditions", "Restorative pacing and wellness moments"],
+        perfectFor: ["Malaysian families", "Couples", "Wellness travelers", "Nature lovers"],
+        journey: [
+          { label: "Days 1-2", title: "Chengdu & Pandas", copy: "Ease into the journey with Chengdu life and an intentional encounter with the giant panda." },
+          { label: "Days 3-4", title: "Mountain Escape", copy: "Move toward Qingcheng Mountain for forest paths, Taoist atmosphere and slower days in fresh air." },
+          { label: "Day 5", title: "Tea Country", copy: "Discover the landscape, craft and hospitality behind one of China's most enduring traditions." },
+          { label: "Day 6", title: "Rest & Reconnect", copy: "A restorative day combining gentle wellness, local food and time together without a checklist." },
+          { label: "Day 7", title: "Departure", copy: "A calm final morning and supported transfer for the journey onward." },
+        ],
       },
       {
-        title: "Tea, mist, and mountain sky",
-        copy: "An afternoon in a traditional teahouse or a short journey to Qingcheng — an atmosphere you will keep.",
-        alt: "Misty mountain landscape in China",
+        slug: "china-heritage-journey", title: "Three Faces of China", subtitle: "From ancient empires to modern skylines.", duration: "10 Days", category: "Culture · Heritage · Modern China", route: "Chengdu → Xi'an → Shanghai",
+        summary: "One essential journey through Chengdu's lifestyle, Xi'an's heritage and Shanghai's future.", alt: "A journey connecting the landscapes, heritage and skylines of China",
+        intro: "Designed for first-time visitors to China, this three-city journey reveals a country in layers: the lived-in warmth of Chengdu, the imperial depth of Xi'an and the forward energy of Shanghai.",
+        whyThisJourney: "Experience the three faces of China: Chengdu's lifestyle, Xi'an's heritage and Shanghai's future. Together they create a clearer, richer first understanding of the country than landmarks alone ever could.",
+        highlights: ["Chengdu - local life, pandas and Sichuan flavor", "Xi'an - ancient empires and living heritage", "Shanghai - contemporary culture and future-facing design", "A seamless story across three distinct Chinese cities"],
+        perfectFor: ["First-time visitors to China", "Families", "Premium travelers", "Cultural explorers"],
+        journey: [
+          { label: "Days 1-3", title: "Chengdu · Lifestyle", copy: "Begin with pandas, teahouses, Sichuan cuisine and the relaxed confidence of everyday Chengdu." },
+          { label: "Days 4-6", title: "Xi'an · Heritage", copy: "Enter the world of ancient capitals, imperial stories and traditions that remain alive today." },
+          { label: "Days 7-10", title: "Shanghai · Future", copy: "Complete the journey among historic neighborhoods, contemporary creativity and an unmistakable modern skyline." },
+        ],
+      },
+      {
+        slug: "wellness-health-experience", title: "Wellness & Health Experience", subtitle: "A considered journey toward better balance.", duration: "5 Days", category: "Wellness · Health", route: "Chengdu · Professional Care · Restorative Retreat",
+        summary: "A discreet, well-supported Chengdu experience connecting premium health services, traditional wisdom and restorative living.", alt: "Calm wellness setting surrounded by nature",
+        intro: "Positioned as a wellness journey rather than medical tourism, this experience brings together coordinated health screening, traditional Chinese wellbeing practices, professional consultation and time to recover at a gentler pace.",
+        whyThisJourney: "Because wellbeing is not one appointment. It is understanding your health, making space to recover and returning home with a more sustainable rhythm - supported by Chengdu's professional services and deeply rooted wellness culture.",
+        highlights: ["Premium health screening coordination", "Traditional Chinese medicine experience", "Wellness consultation and practical guidance", "Recovery retreat and Chengdu lifestyle"],
+        perfectFor: ["Wellness-focused travelers", "Executives and busy professionals", "Couples seeking a restorative reset", "Lifestyle and wellness partner groups"],
+        journey: [
+          { label: "Day 1", title: "Arrival & Wellness Consultation", copy: "Settle in, clarify personal goals and confirm the flow of the experience with local support." },
+          { label: "Day 2", title: "Premium Health Screening", copy: "A professionally coordinated screening experience with qualified providers and bilingual assistance where required." },
+          { label: "Day 3", title: "Traditional Wisdom", copy: "Explore traditional Chinese medicine as a wellbeing practice, alongside nutrition and lifestyle guidance." },
+          { label: "Day 4", title: "Recovery Retreat", copy: "Slow down with restorative surroundings, nourishing cuisine and time designed for genuine rest." },
+          { label: "Day 5", title: "Chengdu Lifestyle & Departure", copy: "Integrate the experience through Chengdu's gentler rhythms before a supported departure." },
+        ],
+        note: "All health-related services are arranged through appropriately qualified providers and are subject to individual consultation and availability. This journey is not presented as diagnosis or treatment.",
       },
     ],
   },
-  journeys: {
-    title: "Choose the rhythm of your stay.",
-    subtitle:
-      "Every itinerary can be tailored — days, pace, and appetite. These are simply starting points.",
-    tablistLabel: "Journey options",
-    summary: "Overview",
-    discuss: "Discuss this itinerary",
+  partnerHome: {
+    eyebrow: "For Travel Partners", title: "Partner with SUYU",
+    copy: "We work with travel agencies, tour operators and lifestyle brands to create exceptional China experiences for their clients.",
+    offerTitle: "What We Offer", offers: ["Customized itineraries", "Local ground services", "Hotel arrangements", "Private transportation", "English-speaking support", "Wellness & healthcare experiences"], cta: "Become a Partner",
+  },
+  chengdu: {
+    eyebrow: "Why Chengdu", title: "A softer landing into China.",
+    subtitle: "Relaxed, characterful and deeply connected to its surroundings, Chengdu is an ideal place to begin a more personal China journey.",
     items: [
-      {
-        id: "essensi",
-        name: "Chengdu Essence",
-        days: "4 days",
-        focus: "City, cuisine, and pandas",
-        detail:
-          "Concise yet deep: a morning with pandas, the historic lanes of Kuan Zhai, and a private Sichuan dinner tuned to your palate.",
-      },
-      {
-        id: "pelan",
-        name: "Slow & Meaningful",
-        days: "6 days",
-        focus: "Tea, craft, and nearby villages",
-        detail:
-          "More room to linger — teahouses, a brief workshop, and gentle walks on the city’s edge.",
-      },
-      {
-        id: "gunung",
-        name: "Mountain Mist",
-        days: "7 days",
-        focus: "Qingcheng & Dujiangyan",
-        detail:
-          "City and mountains together: UNESCO heritage, mountain air, and chosen stays with quiet views.",
-      },
+      { title: "Panda Capital", copy: "Home of the giant panda and world-leading conservation experiences." },
+      { title: "Culinary Destination", copy: "A UNESCO City of Gastronomy with one of China's most distinctive food cultures." },
+      { title: "Ancient Wisdom", copy: "Discover Dujiangyan, Qingcheng Mountain and living traditions shaped over centuries." },
+      { title: "Gateway to Western China", copy: "The perfect starting point for Sichuan and deeper journeys across western China." },
     ],
   },
-  why: {
-    title: "Why SUYU.",
-    subtitle:
-      "We are not a mass-market agency. SUYU focuses on premium China destination experiences and concierge care for global travelers.",
+  aboutHome: { eyebrow: "About SUYU", title: "Travel that goes beyond sightseeing.", paragraphs: ["SUYU was founded to help global travelers discover a deeper and more authentic side of China.", "From culture and nature to wellness and lifestyle, we create meaningful journeys with local care at every step."], cta: "Our Story" },
+  agencies: {
+    eyebrow: "Built for Collaboration", title: "Why travel agencies choose SUYU",
     items: [
-      {
-        title: "Concierge that knows you",
-        copy: "From preferences to daily rhythm — every detail is composed so your journey feels personal and unhurried.",
-      },
-      {
-        title: "Access rarely published",
-        copy: "Tables, visit slots, and selected stays we maintain through a long-standing local network.",
-      },
-      {
-        title: "One point of contact from airport to departure",
-        copy: "Transfers, daily rhythm, weather backups, and dining preferences — all arranged before you arrive.",
-      },
+      { title: "Reliable Local Partner", copy: "Responsive, accountable support from our Chengdu-based team." },
+      { title: "Flexible Collaboration", copy: "White-label, co-branded and custom delivery models." },
+      { title: "Customized Experiences", copy: "Programs built around your audience, positioning and budget." },
+      { title: "Fast Response", copy: "Clear communication and practical answers when timing matters." },
+      { title: "English Communication", copy: "Smooth coordination before, during and after every journey." },
     ],
   },
-  contact: {
-    title: "Tell us your dates and preferences.",
-    subtitle:
-      "A SUYU consultant will reply within one business day with an initial itinerary outline — no commitment required.",
-    whatsapp: "Chat on WhatsApp",
-    whatsappMessage:
-      "Hello SUYU, I would like to plan a journey in China.",
-    email: "hello@suyu.travel",
-    imageAlt: "Traditional lanterns in a historic Chengdu street",
+  contactHome: { eyebrow: "Contact", title: "Start a conversation.", subtitle: "Planning a China journey or looking for a trusted local partner? Tell us what you have in mind.", website: "suyu.world", general: "hello@suyu.world", partnerships: "partnership@suyu.world", location: "Chengdu, China", whatsapp: "+86 152 2309 1428", whatsappMessage: "Hello SUYU, I would like to learn more about your China experiences.", cta: "Send an Email", imageAlt: "Traveler looking across the landscape near Chengdu" },
+  footer: { tagline: "Authentic China experiences, designed in Chengdu.", explore: "Explore", connect: "Connect", copyright: "SUYU. All rights reserved." },
+  experiencesPage: { metaTitle: "China Experiences | SUYU", metaDescription: "Explore SUYU's private culture, nature, heritage and wellness journeys across Chengdu and China.", eyebrow: "Signature Journeys", title: "China, experienced with intention.", subtitle: "Our signature routes are starting points—not fixed packages. We tailor the pace, stays and encounters to each traveler or partner brief.", noteTitle: "Looking for something different?", noteCopy: "Tell us your interests, dates and travel style. We can design a private China journey around you.", noteCta: "Create a custom journey" },
+  experienceDetail: { eyebrow: "Signature Experience", overview: "The Experience", route: "Journey Route", journeyIntro: "A considered flow with room to slow down, connect and make the experience your own.", tailoredTitle: "Designed around you", tailoredCopy: "This is an experience concept rather than a fixed group itinerary. Dates, hotels, pacing, activities and destinations can be tailored for private travelers and partner groups." },
+  partnersPage: {
+    metaTitle: "For Travel Partners | SUYU", metaDescription: "Partner with SUYU for customized China itineraries, local ground services and English-speaking support.",
+    eyebrow: "For Travel Partners", title: "Your trusted local partner in China.", subtitle: "We help travel agencies, tour operators and lifestyle brands deliver distinctive, well-supported China experiences for their clients.", cta: "Discuss a Partnership",
+    introTitle: "Local delivery, shaped around your brand.", introCopy: "From an initial concept to on-the-ground coordination, SUYU works as an extension of your team. We combine regional knowledge, careful supplier selection and responsive English communication.",
+    servicesEyebrow: "Service Scope", servicesTitle: "What we can arrange",
+    services: [
+      { title: "Customized Itineraries", copy: "Original routes designed around audience, interests, timing and budget." },
+      { title: "Local Ground Services", copy: "End-to-end destination coordination and dependable in-journey support." },
+      { title: "Hotels & Stays", copy: "Well-matched accommodation from character hotels to premium retreats." },
+      { title: "Private Transportation", copy: "Comfortable vehicles, airport assistance and intercity logistics." },
+      { title: "English-Speaking Support", copy: "Clear coordination with guides, hosts, travelers and your operations team." },
+      { title: "Wellness & Healthcare", copy: "Specialist wellbeing concepts supported by appropriate local professionals." },
+    ],
+    collaborationEyebrow: "How We Work", collaborationTitle: "Flexible by design",
+    collaboration: [
+      { title: "Share Your Brief", copy: "Tell us about your clients, commercial needs and the experience you want to create." },
+      { title: "Build Together", copy: "We shape the route, service level and proposal with transparent communication." },
+      { title: "Deliver Locally", copy: "Our team coordinates the details in China and supports your travelers throughout." },
+    ],
+    closingTitle: "Let’s create a better way to experience China.", closingCopy: "Send us your agency profile, destination brief or initial idea. We will reply with the next practical step.",
   },
-  footer: {
-    tagline: "More Than a Journey.",
-    locations: "Chengdu · China",
-    copyright: "SUYU",
+  aboutPage: {
+    metaTitle: "About SUYU | Chengdu, China", metaDescription: "Meet SUYU, a Chengdu-based China experience and concierge company helping global travelers go beyond sightseeing.",
+    eyebrow: "About SUYU", title: "A more human way to discover China.", subtitle: "We create journeys with local depth, thoughtful pacing and genuine care—beginning in Chengdu and reaching across China.",
+    storyEyebrow: "Our Purpose", storyTitle: "More than a journey.", storyParagraphs: ["SUYU was founded to help global travelers discover a deeper and more authentic side of China.", "We believe the most memorable journeys are not defined by how many sights you see, but by the people, places and perspectives that stay with you.", "From culture and nature to wellness and contemporary lifestyle, we bring together meaningful experiences and dependable local support."],
+    meaningTitle: "The name SUYU", meaningItems: [{ title: "序 · SU", copy: "The prologue—the beginning of a story still waiting to unfold." }, { title: "游 · YU", copy: "To travel, explore and encounter the world with curiosity." }],
+    approachEyebrow: "Our Approach", approachTitle: "What guides every journey", approachItems: [{ title: "Authenticity", copy: "Real places, thoughtful hosts and experiences grounded in local life." }, { title: "Personalization", copy: "Every journey shaped around the traveler rather than a standard template." }, { title: "Care", copy: "Responsive service and attention to the details that create ease and trust." }],
+    closing: "Begin in Chengdu. Discover a deeper China.",
   },
-  language: {
-    label: "Language",
-  },
+  contactPage: { metaTitle: "Contact SUYU | Plan a China Journey", metaDescription: "Contact SUYU in Chengdu for private China journeys, concierge services and travel trade partnerships.", eyebrow: "Contact SUYU", title: "Where will your China story begin?", subtitle: "Whether you are planning a private journey or developing a new product for your clients, we would be glad to hear from you.", travelerTitle: "For Travelers", travelerCopy: "Share your preferred dates, group size, interests and the kind of pace you enjoy.", partnerTitle: "For Travel Partners", partnerCopy: "Send your company profile, target audience, travel window and initial destination brief.", locationTitle: "Our Base", responseNote: "We aim to respond to new enquiries within two working days." },
 };
 
 const zh: Dictionary = {
-  brand: {
-    name: "SUYU",
-    slogan: "More Than a Journey.",
-    location: "成都 · 中国",
-  },
-  meta: {
-    title: "序游 SUYU | 中国高端目的地体验与礼宾",
-    description:
-      "序游是一个专注于中国高端目的地体验与礼宾服务的国际品牌。我们相信，旅行不仅是抵达一个地方，更是一段全新人生体验的开始。",
-    ogTitle: "序游 SUYU | More Than a Journey.",
-    ogDescription: "从成都开始，走进中国，开启属于你的序章。",
-  },
-  nav: {
-    story: "品牌故事",
-    experiences: "体验",
-    journeys: "行程",
-    why: "为何选择我们",
-    contact: "咨询",
-    cta: "开始规划",
-    openMenu: "打开菜单",
-    closeMenu: "关闭菜单",
-  },
-  hero: {
-    headline: "More Than a Journey.",
-    subtitle:
-      "序游，是一个专注于中国高端目的地体验与礼宾服务的国际品牌。我们相信，旅行不仅是抵达一个地方，更是一段全新人生体验的开始。",
-    ctaPrimary: "定制行程",
-    ctaSecondary: "查看体验",
-    imageAlt: "暮色中的成都景色",
-  },
-  story: {
-    title: "序游的故事。",
-    lead: "真正的旅行，从来不是抵达，而是开始。",
-    xu: {
-      label: "序",
-      copy: "“序”，是故事的开始，是一段人生体验的序章。",
-    },
-    you: {
-      label: "游",
-      copy: "“游”，不仅意味着旅行，更意味着探索、相遇与发现。",
-    },
-    belief:
-      "SUYU 相信，真正的旅行从来不是打卡景点，而是开启一段全新的故事。",
-    promise:
-      "我们希望成为全球旅客探索中国的第一站，为每一位来到中国的客人，创造独一无二的美好体验。",
-    closing: "从成都开始，走进中国，开启属于你的序章。",
+  brand: { name: "序游 SUYU", slogan: "旅程之外，更见中国。", location: "中国 · 成都" },
+  meta: { title: "序游 SUYU｜高品质中国旅行体验与礼宾服务", description: "序游立足成都，为全球旅行者与海外旅行合作伙伴打造真实、个性化的中国旅程。", ogTitle: "序游 SUYU｜发现旅行之外的中国", ogDescription: "从成都出发，体验更真实、更深入的中国。" },
+  nav: { experiences: "旅行体验", partners: "合作伙伴", about: "关于我们", contact: "联系我们", cta: "开始规划", openMenu: "打开菜单", closeMenu: "关闭菜单" },
+  language: { label: "语言" },
+  common: { learnMore: "查看体验", viewAll: "浏览全部体验", backToExperiences: "返回旅行体验", enquire: "咨询这条旅程", highlights: "体验亮点", perfectFor: "适合人群", whyThisJourney: "为什么选择这段旅程？", journeyAtGlance: "行程一览" },
+  hero: { eyebrow: "高品质中国旅行体验 · 成都", headline: "发现旅行之外的中国", subtitle: "序游立足成都，为全球旅行者与海外旅行合作伙伴打造真实、个性化的中国旅程。", ctaPrimary: "探索旅行体验", ctaSecondary: "与我们合作", imageAlt: "暖色夕阳下的成都城市与自然景观" },
+  whySuyu: {
+    eyebrow: "为什么选择序游", title: "在地洞察，用心设计。", subtitle: "我们以扎实的本地资源和细致的服务，让中国之旅更轻松、更深入，也更值得回味。",
+    items: [
+      { title: "深度在地经验", copy: "团队常驻成都，拥有深入的本地认知与可信赖的合作网络。" },
+      { title: "个性化旅行体验", copy: "每一段旅程都围绕客人的兴趣、节奏与旅行目的量身设计。" },
+      { title: "值得信赖的伙伴", copy: "为个人旅行者与海外旅行机构提供可靠、透明的本地支持。" },
+      { title: "康养与文化", copy: "连接当代中国与真实的文化、生活方式及身心健康体验。" },
+    ],
   },
   experiences: {
-    title: "我们精心守护的三重体验。",
-    subtitle: "不是打卡清单，而是真正塑造您对中国感受的时刻。",
+    eyebrow: "我们的旅行体验", title: "四种方式，走进更深的中国。", subtitle: "从我们的代表性旅程开始。每条路线都可为私人旅行、家庭或合作团队灵活定制。",
     items: [
       {
-        title: "在静谧栖息地遇见大熊猫",
-        copy: "清晨造访保护区，双语导游陪同，节奏从容不迫。",
-        alt: "栖息地中的大熊猫",
+        slug: "chengdu-essence", title: "成都精华之旅", subtitle: "一座懂得生活的城市。", duration: "6天", category: "文化 · 生活方式", route: "成都 · 都江堰 · 青城山",
+        summary: "以大熊猫、川味美食、千年智慧与慢生活，完成与成都的第一次相遇。", alt: "成都传统茶馆氛围",
+        intro: "这条旅程专为第一次到访成都的客人设计，在必看体验与本地生活之间保持恰到好处的平衡：喝茶、品味、交谈，也留出时间观察一座城市真正的日常。",
+        whyThisJourney: "因为成都不只是中国行程中的一站。它是安静院落里的一杯茶，是第一次看见大熊猫的惊喜，是青城山的清晨空气，也是一座提醒人们慢下来的城市。",
+        highlights: ["在大熊猫故乡与国宝相遇", "川味探索与亲手烹饪体验", "都江堰延续千年的治水智慧", "青城山与成都慢生活"],
+        perfectFor: ["第一次到访成都的旅行者", "美食与文化爱好者", "伴侣或好友同行", "偏爱从容节奏的旅行者"],
+        journey: [
+          { label: "第1天", title: "抵达成都", copy: "从容接机与入住，以一顿欢迎晚餐开启四川味觉体验。" },
+          { label: "第2天", title: "熊猫与本地成都", copy: "与成都最具代表性的居民见面，再走进茶馆、老街与真实的城市日常。" },
+          { label: "第3天", title: "川味的秘密", copy: "通过本地美食探索与亲手烹饪，更深入理解四川饮食文化。" },
+          { label: "第4天", title: "都江堰与青城山", copy: "看见古代工程智慧，感受道教人文与山林之间的宁静。" },
+          { label: "第5天", title: "慢生活的艺术", copy: "围绕社区、茶文化、独立主理人与个人兴趣，度过更松弛的一天。" },
+          { label: "第6天", title: "离开成都", copy: "享受从容的最后一个上午，并获得顺畅的送行支持。" },
+        ],
       },
       {
-        title: "专属席位品味川味",
-        copy: "从清淡火锅到主厨菜单——按您的口味安排，亦可保留正宗风味的不辣选择。",
-        alt: "餐桌上的四川佳肴",
+        slug: "panda-nature-retreat", title: "熊猫山野疗愈之旅", subtitle: "当熊猫遇见山林。", duration: "7天", category: "自然 · 亲子 · 康养", route: "成都 · 青城山 · 茶乡",
+        summary: "把大熊猫、山间空气、茶文化与舒缓节奏相连，开启一段中国西部的疗愈假期。", alt: "在成都休息的大熊猫",
+        intro: "在中国西部慢下来，让大熊猫、山间空气与茶文化重新定义旅行的节奏。旅程特别适合家庭、伴侣和关注身心状态的客人，每一天都留有自在呼吸的空间。",
+        whyThisJourney: "因为真正难忘的家庭旅程不应匆忙。这段旅程把成都大熊猫、青城山的宁静、茶乡传统与适合不同年龄的疗愈时光自然连接在一起。",
+        highlights: ["更从容、更有意义的大熊猫体验", "青城山与道家山林意境", "茶园、品茗与乡野传统", "兼顾亲子与身心放松的节奏"],
+        perfectFor: ["马来西亚亲子家庭", "伴侣", "康养旅行者", "自然爱好者"],
+        journey: [
+          { label: "第1-2天", title: "成都与熊猫", copy: "先适应成都的城市节奏，再以更用心的方式认识大熊猫。" },
+          { label: "第3-4天", title: "山野小住", copy: "走近青城山，在森林步道、道家氛围与清新空气中慢下来。" },
+          { label: "第5天", title: "走进茶乡", copy: "从茶园、手艺到待客方式，理解一项延续千年的中国传统。" },
+          { label: "第6天", title: "休息与相聚", copy: "结合温和康养、本地饮食与真正属于家人的无清单时光。" },
+          { label: "第7天", title: "从容返程", copy: "享受安静的最后一个上午，并获得顺畅的送行支持。" },
+        ],
       },
       {
-        title: "一盏茶，一片山中云雾",
-        copy: "传统茶馆的午后，或青城山的短途之旅——留下难以忘怀的氛围。",
-        alt: "中国云雾缭绕的山景",
+        slug: "china-heritage-journey", title: "中国三面之旅", subtitle: "从古老帝国，到现代天际线。", duration: "10天", category: "文化 · 历史 · 当代中国", route: "成都 → 西安 → 上海",
+        summary: "一段中国初访者的核心旅程：成都的生活、西安的历史、上海的未来。", alt: "连接中国山水、历史遗产与现代天际线的旅程",
+        intro: "这条三城路线专为第一次来到中国的客人设计，层层呈现一个更完整的中国：成都温暖鲜活的日常、西安深厚的帝都历史，以及上海面向未来的城市能量。",
+        whyThisJourney: "体验中国的三张面孔：成都的生活方式、西安的历史传承、上海的未来想象。三座城市共同带来的理解，比单独打卡地标更清晰，也更丰富。",
+        highlights: ["成都：本地生活、大熊猫与川味", "西安：古老帝国与活态历史", "上海：当代文化与未来设计", "用一条连贯故事读懂三座不同的中国城市"],
+        perfectFor: ["第一次到访中国的旅行者", "家庭", "高端旅行者", "文化探索者"],
+        journey: [
+          { label: "第1-3天", title: "成都 · 生活", copy: "从大熊猫、茶馆与川菜开始，感受成都从容而自信的日常。" },
+          { label: "第4-6天", title: "西安 · 历史", copy: "走入古都、帝国故事与至今仍然鲜活的传统文化。" },
+          { label: "第7-10天", title: "上海 · 未来", copy: "在历史街区、当代创意与现代天际线之间，完成对中国的第一层理解。" },
+        ],
+      },
+      {
+        slug: "wellness-health-experience", title: "身心康养体验", subtitle: "以一段旅程，找回更好的平衡。", duration: "5天", category: "康养 · 健康", route: "成都 · 专业健康服务 · 疗愈休养",
+        summary: "连接高品质健康服务、传统养生智慧与疗愈生活方式的私密成都体验。", alt: "自然环绕的宁静康养空间",
+        intro: "这是一段康养与健康体验，而非“医疗旅游”。旅程将专业健康筛查协调、中医养生文化、健康咨询与充分休养相结合，以更从容的方式关注身体与生活节奏。",
+        whyThisJourney: "因为健康不只是一次检查，而是理解身体、留出恢复空间，并带着更可持续的节奏回到日常。成都的专业服务与深厚养生文化，为这段过程提供了独特支持。",
+        highlights: ["高品质健康筛查协调", "传统中医养生体验", "健康咨询与实用生活建议", "疗愈休养与成都生活方式"],
+        perfectFor: ["关注身心状态的旅行者", "企业高管与繁忙专业人士", "希望共同休养的伴侣", "生活方式与康养合作团队"],
+        journey: [
+          { label: "第1天", title: "抵达与康养咨询", copy: "安顿身心、明确个人目标，并在本地支持下确认整体体验安排。" },
+          { label: "第2天", title: "高品质健康筛查", copy: "由具备相应资质的专业机构提供筛查服务，并按需协调双语支持。" },
+          { label: "第3天", title: "传统养生智慧", copy: "以身心养护的角度认识中医文化，并结合营养与生活方式建议。" },
+          { label: "第4天", title: "疗愈休养", copy: "在舒适环境、滋养饮食与充足留白中，让身体真正慢下来。" },
+          { label: "第5天", title: "成都生活与返程", copy: "以成都的松弛节奏整合这段体验，并获得顺畅的送行支持。" },
+        ],
+        note: "所有健康相关服务均由具备相应资质的专业机构提供，并需根据个人情况与实际可预约情况确认。本旅程不构成诊断或治疗。",
       },
     ],
   },
-  journeys: {
-    title: "选择属于您的旅程节奏。",
-    subtitle: "天数、行程强度与餐饮口味均可调整。以下只是起点。",
-    tablistLabel: "行程选择",
-    summary: "概览",
-    discuss: "讨论此行程",
+  partnerHome: { eyebrow: "面向旅行合作伙伴", title: "与序游合作", copy: "我们与旅行社、旅游运营商及生活方式品牌合作，为其客户打造出色的中国旅行体验。", offerTitle: "我们提供", offers: ["定制行程设计", "中国境内地接服务", "酒店与特色住宿安排", "私人交通服务", "英语沟通与在途支持", "康养与健康主题体验"], cta: "成为合作伙伴" },
+  chengdu: {
+    eyebrow: "为什么是成都", title: "从一座松弛的城市，走进中国。", subtitle: "成都从容、鲜活，也与周边山水紧密相连，是开启个性化中国旅程的理想起点。",
     items: [
-      {
-        id: "essensi",
-        name: "成都精粹",
-        days: "4 天",
-        focus: "城市、美食与熊猫",
-        detail:
-          "精炼而深入：清晨与熊猫共处，漫步宽窄巷子，再以契合口味的川味私宴收尾。",
-      },
-      {
-        id: "pelan",
-        name: "慢享与意味",
-        days: "6 天",
-        focus: "茶、手工艺与近郊",
-        detail: "留出更多停顿——茶馆、短暂工坊体验，以及城郊的轻缓漫步。",
-      },
-      {
-        id: "gunung",
-        name: "山间云雾",
-        days: "7 天",
-        focus: "青城山与都江堰",
-        detail: "城市与山野交织：世界遗产、山间清气，以及视野宁静的精选住宿。",
-      },
+      { title: "大熊猫之都", copy: "大熊猫的故乡，也是了解世界领先保护工作的独特窗口。" },
+      { title: "世界美食之都", copy: "联合国教科文组织认定的美食之都，拥有中国最鲜明的饮食文化之一。" },
+      { title: "千年智慧", copy: "从都江堰到青城山，感受延续数百年的工程、哲思与生活传统。" },
+      { title: "中国西部之门", copy: "连接四川与中国西部，是开启更深入旅程的理想枢纽。" },
     ],
   },
-  why: {
-    title: "为何选择序游。",
-    subtitle:
-      "我们不是大众旅行社。序游专注于中国高端目的地体验与礼宾服务，为全球旅客创造非凡旅程。",
+  aboutHome: { eyebrow: "关于序游", title: "旅行，不止于观光。", paragraphs: ["序游创立的初心，是帮助全球旅行者发现一个更深入、更真实的中国。", "从文化、自然到康养与生活方式，我们以细致的本地服务，创造真正有意义的旅程。"], cta: "了解我们的故事" },
+  agencies: {
+    eyebrow: "为合作而生", title: "为什么旅行机构选择序游",
     items: [
-      {
-        title: "懂你的礼宾服务",
-        copy: "从偏好到每日节奏——每一个细节都经过编排，让旅程私密而从容。",
-      },
-      {
-        title: "鲜少公开的本地资源",
-        copy: "餐位、参观时段与精选住宿，依托我们多年积累的本地网络。",
-      },
-      {
-        title: "从机场到返程的一站式对接",
-        copy: "接送、每日节奏、天气预案与餐饮偏好——在您抵达之前全部安排妥当。",
-      },
+      { title: "可靠的本地伙伴", copy: "成都本地团队提供及时、负责、可落地的支持。" },
+      { title: "灵活的合作方式", copy: "支持白标、联合品牌与全定制等不同合作模式。" },
+      { title: "定制化体验", copy: "围绕客户人群、品牌定位与预算设计专属项目。" },
+      { title: "快速响应", copy: "在关键时间节点提供清晰沟通与实际解决方案。" },
+      { title: "英语沟通", copy: "从前期规划、在途执行到行后复盘，保持顺畅协作。" },
     ],
   },
-  contact: {
-    title: "告诉我们您的日期与偏好。",
-    subtitle: "序游顾问将在一个工作日内回复初步行程框架——无需承诺。",
-    whatsapp: "通过 WhatsApp 咨询",
-    whatsappMessage: "您好序游，我想规划一趟中国之旅。",
-    email: "hello@suyu.travel",
-    imageAlt: "成都历史街区的传统灯笼",
+  contactHome: { eyebrow: "联系我们", title: "从一次交流开始。", subtitle: "无论你正在规划中国之旅，还是寻找可靠的本地合作伙伴，都欢迎告诉我们你的想法。", website: "suyu.world", general: "hello@suyu.world", partnerships: "partnership@suyu.world", location: "中国成都", whatsapp: "+86 152 2309 1428", whatsappMessage: "你好，序游。我想了解你们的中国旅行体验。", cta: "发送邮件", imageAlt: "旅行者眺望成都周边的自然景观" },
+  footer: { tagline: "立足成都，打造真实而深入的中国旅程。", explore: "探索", connect: "联系", copyright: "序游 SUYU。保留所有权利。" },
+  experiencesPage: { metaTitle: "中国旅行体验｜序游 SUYU", metaDescription: "探索序游在成都及中国各地打造的私人文化、自然、遗产与康养旅程。", eyebrow: "代表性旅程", title: "有目的地，深入体验中国。", subtitle: "我们的代表路线是灵感起点，而非固定套餐。节奏、住宿与体验均可根据旅行者或合作需求进行调整。", noteTitle: "想要不一样的旅程？", noteCopy: "告诉我们你的兴趣、日期与旅行方式，我们可以为你设计专属中国旅程。", noteCta: "定制一段旅程" },
+  experienceDetail: { eyebrow: "代表性体验", overview: "体验概览", route: "行程路线", journeyIntro: "节奏经过细致设计，同时留出放慢脚步、深入交流和自由定制的空间。", tailoredTitle: "为你量身设计", tailoredCopy: "这是一套旅行体验概念，而非固定跟团行程。日期、酒店、节奏、活动与目的地均可为私人旅行者及合作团队灵活定制。" },
+  partnersPage: {
+    metaTitle: "旅行合作伙伴｜序游 SUYU", metaDescription: "与序游合作，获得中国定制行程、境内地接与英语沟通支持。", eyebrow: "面向旅行合作伙伴", title: "你在中国值得信赖的本地伙伴。", subtitle: "我们帮助旅行社、旅游运营商和生活方式品牌，为客户交付有辨识度、受支持的中国旅行体验。", cta: "洽谈合作",
+    introTitle: "本地交付，贴合你的品牌。", introCopy: "从初步构想到中国境内执行，序游可以成为你团队的延伸。我们结合区域洞察、严选供应商与高效英语沟通，把创意变成可落地的旅程。",
+    servicesEyebrow: "服务范围", servicesTitle: "我们可以为你安排",
+    services: [
+      { title: "定制行程设计", copy: "围绕客群、兴趣、时间和预算开发原创路线。" },
+      { title: "境内地接服务", copy: "提供目的地协调与可靠的在途支持。" },
+      { title: "酒店与特色住宿", copy: "从精品酒店到高品质度假空间，精准匹配需求。" },
+      { title: "私人交通", copy: "安排舒适车辆、接送机与跨城交通衔接。" },
+      { title: "英语沟通支持", copy: "高效连接向导、体验主理人、客人与海外运营团队。" },
+      { title: "康养与健康体验", copy: "在适当的本地专业支持下设计特色康养项目。" },
+    ],
+    collaborationEyebrow: "合作方式", collaborationTitle: "灵活，是合作的起点",
+    collaboration: [
+      { title: "分享需求", copy: "告诉我们你的客户、商业需求与想要打造的体验。" },
+      { title: "共同设计", copy: "我们以透明沟通共同确定路线、服务标准与方案。" },
+      { title: "本地交付", copy: "序游团队在中国协调细节，并全程支持你的客人。" },
+    ],
+    closingTitle: "一起创造体验中国的新方式。", closingCopy: "欢迎发送机构简介、目的地需求或初步想法，我们会回复清晰、可执行的下一步建议。",
   },
-  footer: {
-    tagline: "More Than a Journey.",
-    locations: "成都 · 中国",
-    copyright: "SUYU",
+  aboutPage: {
+    metaTitle: "关于序游｜中国成都", metaDescription: "认识序游——一家立足成都、帮助全球旅行者超越观光、深入体验中国的旅行与礼宾服务品牌。", eyebrow: "关于序游", title: "用更有人情味的方式，发现中国。", subtitle: "我们从成都出发，以在地深度、从容节奏与真诚照顾，打造延伸至中国各地的旅程。",
+    storyEyebrow: "我们的初心", storyTitle: "旅程之外，更见中国。", storyParagraphs: ["序游创立的初心，是帮助全球旅行者发现一个更深入、更真实的中国。", "我们相信，真正难忘的旅程不取决于看过多少景点，而在于那些留在心里的相遇、地方与新视角。", "从文化、自然到康养与当代生活方式，我们把有意义的体验与可靠的本地服务连接起来。"],
+    meaningTitle: "序游之名", meaningItems: [{ title: "序 · SU", copy: "故事的序章，是一段尚待展开的旅程之始。" }, { title: "游 · YU", copy: "带着好奇出发、探索，并与更广阔的世界相遇。" }],
+    approachEyebrow: "我们的方式", approachTitle: "贯穿每段旅程的原则", approachItems: [{ title: "真实", copy: "真实的地方、用心的主理人与扎根在地生活的体验。" }, { title: "个性化", copy: "围绕旅行者设计，而不是套用标准模板。" }, { title: "用心照顾", copy: "及时响应，并关注那些带来安心与信任的细节。" }],
+    closing: "从成都出发，发现更深的中国。",
   },
-  language: {
-    label: "语言",
-  },
+  contactPage: { metaTitle: "联系序游｜规划中国旅程", metaDescription: "联系成都序游，咨询私人中国旅行、礼宾服务与旅行行业合作。", eyebrow: "联系序游", title: "你的中国故事，将从哪里开始？", subtitle: "无论你在规划私人旅程，还是为客户开发全新产品，我们都期待听见你的想法。", travelerTitle: "个人旅行咨询", travelerCopy: "请告诉我们意向日期、人数、兴趣方向与喜欢的旅行节奏。", partnerTitle: "旅行机构合作", partnerCopy: "欢迎发送公司简介、目标客群、出行时间与初步目的地需求。", locationTitle: "我们所在", responseNote: "新的咨询通常会在两个工作日内获得回复。" },
 };
 
-const dictionaries: Record<"id" | "en" | "zh", Dictionary> = {
-  id,
-  en,
-  zh,
-};
+const dictionaries = { en, zh } satisfies Record<"en" | "zh", Dictionary>;
 
-export function getDictionary(locale: "id" | "en" | "zh"): Dictionary {
+export function getDictionary(locale: keyof typeof dictionaries): Dictionary {
   return dictionaries[locale];
+}
+
+export function getExperience(locale: keyof typeof dictionaries, slug: string) {
+  return dictionaries[locale].experiences.items.find((item) => item.slug === slug);
 }

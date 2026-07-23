@@ -5,37 +5,31 @@ function getPreferredLocale(request: NextRequest): string {
   const header = request.headers.get("accept-language");
   if (!header) return defaultLocale;
 
-  const preferred = header
-    .split(",")
-    .map((part) => part.split(";")[0]?.trim().toLowerCase())
-    .filter(Boolean);
-
-  for (const lang of preferred) {
-    if (isLocale(lang)) return lang;
-    const base = lang.split("-")[0];
-    if (base === "zh") return "zh";
-    if (isLocale(base)) return base;
+  for (const part of header.split(",")) {
+    const lang = part.split(";")[0]?.trim().toLowerCase();
+    if (lang && isLocale(lang)) return lang;
+    if (lang?.split("-")[0] === "zh") return "zh";
   }
-
   return defaultLocale;
 }
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  const pathnameHasLocale = locales.some(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
-  );
-
-  if (pathnameHasLocale) {
-    return NextResponse.next();
+  if (pathname === "/id" || pathname.startsWith("/id/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/en${pathname.slice(3) || ""}`;
+    return NextResponse.redirect(url);
   }
 
-  const locale = getPreferredLocale(request);
-  const url = request.nextUrl.clone();
-  url.pathname =
-    pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
+  const hasLocale = locales.some(
+    (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
+  );
+  if (hasLocale) return NextResponse.next();
 
+  const url = request.nextUrl.clone();
+  const locale = getPreferredLocale(request);
+  url.pathname = pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
   return NextResponse.redirect(url);
 }
 

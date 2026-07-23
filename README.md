@@ -1,20 +1,18 @@
 # SUYU / 序游
 
-Premium China destination experiences and concierge for global travelers.
+A bilingual English and Chinese website for SUYU, a Chengdu-based China experiences and concierge company serving global travelers and travel partners.
 
-**Slogan:** More Than a Journey.
-
-## Menjalankan
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Buka [http://localhost:3000](http://localhost:3000).
+Open `http://localhost:3000`.
 
 ## Stack
 
-- Next.js (App Router)
+- Next.js App Router
 - Tailwind CSS v4
 - TypeScript
