@@ -26,7 +26,7 @@ export default async function PartnersPage({ params }: Props) {
     <>
       <Header locale={raw} dict={dict} />
       <main>
-        <PageHero eyebrow={dict.partnersPage.eyebrow} title={dict.partnersPage.title} subtitle={dict.partnersPage.subtitle} image="/images/hero.jpg" imageAlt={dict.hero.imageAlt}>
+        <PageHero eyebrow={dict.partnersPage.eyebrow} title={dict.partnersPage.title} subtitle={dict.partnersPage.subtitle} image="/images/chengdu-anshun-night-wide.jpg" imageAlt={raw === "zh" ? "成都安顺廊桥与锦江城市夜景" : "Anshun Bridge and the Jinjiang riverside at night in Chengdu"}>
           <a href={mailto} className="inline-flex bg-bronze-bright px-7 py-4 text-sm font-semibold text-jade-deep hover:bg-bone">{dict.partnersPage.cta}<span className="ml-3">↗</span></a>
         </PageHero>
 

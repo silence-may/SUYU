@@ -27,7 +27,7 @@ export default async function ExperiencesPage({ params }: Props) {
     <>
       <Header locale={raw} dict={dict} />
       <main>
-        <PageHero eyebrow={dict.experiencesPage.eyebrow} title={dict.experiencesPage.title} subtitle={dict.experiencesPage.subtitle} image="/images/mountain.jpg" imageAlt={dict.experiences.items[2].alt} />
+        <PageHero eyebrow={dict.experiencesPage.eyebrow} title={dict.experiencesPage.title} subtitle={dict.experiencesPage.subtitle} image="/images/dujiangyan-suspension-bridge.jpg" imageAlt={raw === "zh" ? "成都近郊都江堰的悬索桥与传统建筑" : "A suspension bridge and traditional architecture in Dujiangyan near Chengdu"} />
         <section className="bg-fog py-20 sm:py-28">
           <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 md:grid-cols-2 lg:gap-8">
             {dict.experiences.items.map((experience, index) => (

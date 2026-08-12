@@ -15,7 +15,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <Header locale={raw} dict={dict} />
       <main>
-        <Hero locale={raw} dict={dict} />
+        <Hero locale={raw} />
         <HomeContent locale={raw} dict={dict} />
       </main>
       <Footer locale={raw} dict={dict} />

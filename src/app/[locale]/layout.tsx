@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Outfit } from "next/font/google";
 import { notFound } from "next/navigation";
 import {
   defaultLocale,
@@ -10,19 +9,6 @@ import {
 } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import "../globals.css";
-
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-});
-
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -63,7 +49,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={localeHtmlLang[locale]}
-      className={`${outfit.variable} ${instrument.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <body className="min-h-full flex flex-col bg-fog text-ink font-sans">
         {children}
